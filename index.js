@@ -1,4 +1,4 @@
-
+const http = require('http');
 const {
   default: makeWASocket,
   useMultiFileAuthState,
@@ -7,6 +7,17 @@ const {
 
 const pino = require('pino');
 const qrcode = require('qrcode-terminal');
+
+// سيرفر بسيط عشان Render يتأكد إن الخدمة شغالة على المنفذ المطلوب
+const PORT = process.env.PORT || 3000;
+http
+  .createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Kingdom Almajal Bot is running');
+  })
+  .listen(PORT, () => {
+    console.log(`Server listening on port ${PORT}`);
+  });
 
 async function startBot() {
   const { state, saveCreds } =
